@@ -2,9 +2,9 @@ package com.serilum.bottledair.events;
 
 import com.serilum.bottledair.config.ConfigHandler;
 import com.serilum.bottledair.util.Util;
-import com.natamus.collective.data.GlobalVariables;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.functions.PlayerFunctions;
+import com.serilum.collective.data.GlobalVariables;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.functions.PlayerFunctions;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
