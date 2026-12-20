@@ -17,7 +17,7 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 
 public class AirEvent {
-	public static InteractionResultHolder<ItemStack> onBottleClick(Player player, Level world, InteractionHand hand) {
+	public static InteractionResultHolder<ItemStack> onBottleClick(Player player, Level level, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!player.isInWater()) {
 			return InteractionResultHolder.pass(stack);
@@ -43,7 +43,11 @@ public class AirEvent {
 		if (air >= maxair) {
 			return InteractionResultHolder.pass(stack);
 		}
-		
+
+		if (!Util.isBottleFillingWithWater(level, player)) {
+			return InteractionResultHolder.pass(stack);
+		}
+
 		int newair = air + ConfigHandler.amountOfAirInBottles;
 		if (newair > maxair) {
 			newair = maxair;
