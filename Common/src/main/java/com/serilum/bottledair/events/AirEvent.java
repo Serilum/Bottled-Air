@@ -45,7 +45,11 @@ public class AirEvent {
 		if (air >= maxair) {
 			return InteractionResultHolder.pass(itemStack);
 		}
-		
+
+		if (!Util.isBottleFillingWithWater(level, player)) {
+			return InteractionResultHolder.pass(itemStack);
+		}
+
 		int newair = air + ConfigHandler.amountOfAirInBottles;
 		if (newair > maxair) {
 			newair = maxair;
